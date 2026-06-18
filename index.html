@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ECET Study Hub: study material, planner, quiz, flashcards, and revision tools for ECET entrance preparation.">
+  <meta name="theme-color" content="#f6f8fb">
+  <title>ECET Study Hub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#dashboard" aria-label="ECET Study Hub home">
+      <span class="brand-mark">E</span>
+      <span>
+        <strong>ECET Study Hub</strong>
+        <small>Entrance preparation</small>
+      </span>
+    </a>
+
+    <div class="exam-badge" aria-label="Selected exam stream">
+      <span>Engineering ECET</span>
+      <strong>200 marks</strong>
+    </div>
+
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">
+      <span aria-hidden="true">T</span>
+    </button>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Study navigation">
+      <nav class="side-nav">
+        <a class="active" href="#dashboard" data-view-link="dashboard"><span>D</span>Dashboard</a>
+        <a href="#materials" data-view-link="materials"><span>M</span>Materials</a>
+        <a href="#practice" data-view-link="practice"><span>Q</span>Practice</a>
+        <a href="#planner" data-view-link="planner"><span>P</span>Planner</a>
+        <a href="#revision" data-view-link="revision"><span>R</span>Revision</a>
+      </nav>
+
+      <div class="sidebar-panel">
+        <p class="panel-label">Target score</p>
+        <div class="target-score">
+          <strong id="target-score-value">150</strong>
+          <span>/ 200</span>
+        </div>
+        <input id="target-score" type="range" min="80" max="200" step="5" value="150" aria-label="Target score">
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <section class="view active" id="dashboard" data-view="dashboard">
+        <div class="dashboard-grid">
+          <article class="focus-panel">
+            <div class="section-label">Today</div>
+            <h1>Build one strong ECET session at a time.</h1>
+            <p class="lead">Study the common papers first, then push your branch subject every day. Your saved progress stays in this browser.</p>
+
+            <div class="focus-row" id="today-focus"></div>
+
+            <div class="action-row">
+              <a class="button primary" href="#materials" data-jump="materials"><span>O</span>Open materials</a>
+              <a class="button secondary" href="#practice" data-jump="practice"><span>Q</span>Start quiz</a>
+            </div>
+          </article>
+
+          <article class="visual-panel" aria-label="ECET score composition">
+            <div class="score-ring">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle cx="60" cy="60" r="48"></circle>
+                <circle id="progress-ring" cx="60" cy="60" r="48"></circle>
+              </svg>
+              <div>
+                <strong id="progress-percent">0%</strong>
+                <span>completed</span>
+              </div>
+            </div>
+            <div class="mini-board">
+              <span>f(x)</span>
+              <span>V=IR</span>
+              <span>pH</span>
+              <span>CSE</span>
+            </div>
+          </article>
+
+          <article class="pattern-panel">
+            <div class="panel-head">
+              <div>
+                <p class="section-label">Exam Pattern</p>
+                <h2 id="pattern-title">Engineering diploma stream</h2>
+              </div>
+              <span id="exam-duration">180 min</span>
+            </div>
+            <div class="pattern-list" id="pattern-list"></div>
+          </article>
+
+          <article class="metric-card">
+            <span>Completed Units</span>
+            <strong id="completed-count">0</strong>
+            <small id="completed-copy">Start with a common subject unit.</small>
+          </article>
+
+          <article class="metric-card">
+            <span>Bookmarked</span>
+            <strong id="bookmark-count">0</strong>
+            <small>Saved for revision.</small>
+          </article>
+
+          <article class="metric-card">
+            <span>Quiz Score</span>
+            <strong id="last-score">0%</strong>
+            <small>Latest practice attempt.</small>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="materials" data-view="materials">
+        <div class="view-head">
+          <div>
+            <p class="section-label">Study Material</p>
+            <h2>Common subjects and branch paper.</h2>
+          </div>
+          <div class="search-box">
+            <label for="material-search">Search</label>
+            <input id="material-search" type="search" placeholder="Matrices, circuits, DBMS...">
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="subject-tabs" role="tablist" aria-label="Subject filters">
+            <button class="active" type="button" data-subject="all">All</button>
+            <button type="button" data-subject="math">Maths</button>
+            <button type="button" data-subject="physics">Physics</button>
+            <button type="button" data-subject="chemistry">Chemistry</button>
+            <button type="button" data-subject="branch">Branch</button>
+          </div>
+
+          <label class="select-field">
+            Branch
+            <select id="branch-select">
+              <option value="cse">Computer Science</option>
+              <option value="ece">Electronics & Communication</option>
+              <option value="eee">Electrical & Electronics</option>
+              <option value="mech">Mechanical</option>
+              <option value="civil">Civil</option>
+              <option value="chemical">Chemical</option>
+              <option value="mining">Mining</option>
+              <option value="metallurgy">Metallurgy</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="material-layout">
+          <div class="material-list" id="material-list"></div>
+          <article class="note-panel" id="note-panel">
+            <p class="section-label">Selected Unit</p>
+            <h3>Select a topic</h3>
+            <p>Choose any material card to see key points, formulas, and practice prompts.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="practice" data-view="practice">
+        <div class="view-head">
+          <div>
+            <p class="section-label">Practice</p>
+            <h2>Quiz and flashcards.</h2>
+          </div>
+          <div class="practice-controls">
+            <label class="select-field">
+              Quiz subject
+              <select id="quiz-subject">
+                <option value="all">Mixed</option>
+                <option value="math">Maths</option>
+                <option value="physics">Physics</option>
+                <option value="chemistry">Chemistry</option>
+                <option value="branch">Branch</option>
+              </select>
+            </label>
+            <button class="button primary" id="new-quiz" type="button"><span>N</span>New quiz</button>
+          </div>
+        </div>
+
+        <div class="practice-grid">
+          <article class="quiz-panel">
+            <div class="quiz-status">
+              <span id="quiz-step">Question 1 of 1</span>
+              <span id="quiz-score">Score 0</span>
+            </div>
+            <h3 id="quiz-question">Loading question...</h3>
+            <div class="answer-list" id="answer-list"></div>
+            <p class="explanation" id="quiz-explanation" aria-live="polite"></p>
+            <div class="quiz-actions">
+              <button class="button secondary" id="next-question" type="button"><span>N</span>Next</button>
+              <button class="button ghost" id="reset-quiz" type="button">Reset</button>
+            </div>
+          </article>
+
+          <article class="flashcard-panel">
+            <div class="panel-head">
+              <div>
+                <p class="section-label">Flashcard</p>
+                <h3 id="flash-front">Loading card...</h3>
+              </div>
+              <span id="flash-counter">1/1</span>
+            </div>
+            <p id="flash-back" class="flash-back" hidden></p>
+            <div class="flash-actions">
+              <button class="button secondary" id="flip-card" type="button"><span>F</span>Flip</button>
+              <button class="button ghost" id="next-card" type="button">Next card</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="planner" data-view="planner">
+        <div class="view-head">
+          <div>
+            <p class="section-label">Planner</p>
+            <h2>30-day ECET preparation track.</h2>
+          </div>
+          <button class="button secondary" id="reset-plan" type="button"><span>R</span>Reset plan</button>
+        </div>
+
+        <div class="planner-layout">
+          <article class="plan-summary">
+            <span>Plan progress</span>
+            <strong id="plan-percent">0%</strong>
+            <div class="progress-track"><i id="plan-bar"></i></div>
+            <p>Balance formula revision, branch theory, and timed MCQs every week.</p>
+          </article>
+
+          <div class="planner-list" id="planner-list"></div>
+
+          <article class="custom-note">
+            <label for="doubt-note">Doubt and mistake notebook</label>
+            <textarea id="doubt-note" rows="9" placeholder="Example: Revise Laplace inverse by partial fractions; confused in K-map grouping."></textarea>
+            <small>Auto-saved locally.</small>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="revision" data-view="revision">
+        <div class="view-head">
+          <div>
+            <p class="section-label">Revision</p>
+            <h2>Formula wall and saved topics.</h2>
+          </div>
+          <a class="button secondary" href="https://ecet.tgche.ac.in/" target="_blank" rel="noreferrer"><span>O</span>Official TG ECET</a>
+        </div>
+
+        <div class="revision-grid">
+          <article class="formula-wall">
+            <h3>High-frequency formulas</h3>
+            <div id="formula-list"></div>
+          </article>
+
+          <article class="bookmarks-panel">
+            <h3>Bookmarks</h3>
+            <div id="bookmarks-list"></div>
+          </article>
+
+          <article class="official-panel">
+            <h3>Official links</h3>
+            <a href="https://ecet.tgche.ac.in/" target="_blank" rel="noreferrer">TG ECET portal</a>
+            <a href="https://cets.apsche.ap.gov.in/ECET/" target="_blank" rel="noreferrer">AP ECET portal</a>
+            <p>Use the latest notification and syllabus PDF before final preparation.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
